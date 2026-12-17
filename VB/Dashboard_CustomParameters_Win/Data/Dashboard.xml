@@ -4,12 +4,11 @@
   <DataSources>
     <SqlDataSource ComponentName="dashboardSqlDataSource1">
       <Name>SQL Data Source 1</Name>
-      <Connection Name="nwind" ProviderKey="Access97">
+      <Connection Name="nwind" ProviderKey="SQLite">
         <Parameters>
-          <Parameter Name="database" Value="..\..\Data\nwind.mdb" />
+          <Parameter Name="database" Value="..\..\Data\nwind.db" />
           <Parameter Name="read only" Value="1" />
           <Parameter Name="generateConnectionHelper" Value="false" />
-          <Parameter Name="userid" Value="" />
           <Parameter Name="password" Value="" />
         </Parameters>
       </Connection>
@@ -28,7 +27,7 @@ where ([Invoices].[CustomerID] = @custIDQueryParameter)</Sql>
             <Field Name="ShipPostalCode" Type="String" />
             <Field Name="ShipCountry" Type="String" />
             <Field Name="CustomerID" Type="String" />
-            <Field Name="Customers.CompanyName" Type="String" />
+            <Field Name="CustomerName" Type="String" />
             <Field Name="Address" Type="String" />
             <Field Name="City" Type="String" />
             <Field Name="Region" Type="String" />
@@ -39,7 +38,7 @@ where ([Invoices].[CustomerID] = @custIDQueryParameter)</Sql>
             <Field Name="OrderDate" Type="DateTime" />
             <Field Name="RequiredDate" Type="DateTime" />
             <Field Name="ShippedDate" Type="DateTime" />
-            <Field Name="Shippers.CompanyName" Type="String" />
+            <Field Name="ShipperName" Type="String" />
             <Field Name="ProductID" Type="Int32" />
             <Field Name="ProductName" Type="String" />
             <Field Name="UnitPrice" Type="Decimal" />
@@ -58,7 +57,7 @@ where ([Invoices].[CustomerID] = @custIDQueryParameter)</Sql>
   <Items>
     <Chart ComponentName="chartDashboardItem1" Name="Chart 1" ShowCaption="false" DataSource="dashboardSqlDataSource1" DataMember="Query">
       <DataItems>
-        <Dimension DataMember="Customers.CompanyName" UniqueName="DataItem1" />
+        <Dimension DataMember="CustomerName" UniqueName="DataItem1" />
         <Dimension DataMember="OrderDate" DateTimeGroupInterval="MonthYear" UniqueName="DataItem2" />
         <Measure DataMember="ExtendedPrice" UniqueName="DataItem0" />
       </DataItems>
@@ -81,7 +80,7 @@ where ([Invoices].[CustomerID] = @custIDQueryParameter)</Sql>
     <Card ComponentName="cardDashboardItem1" Name="Cards 1" ShowCaption="false" DataSource="dashboardSqlDataSource1" DataMember="Query">
       <DataItems>
         <Measure DataMember="ExtendedPrice" UniqueName="DataItem0" />
-        <Dimension DataMember="Customers.CompanyName" UniqueName="DataItem1" />
+        <Dimension DataMember="CustomerName" UniqueName="DataItem1" />
       </DataItems>
       <SeriesDimensions>
         <SeriesDimension UniqueName="DataItem1" />
